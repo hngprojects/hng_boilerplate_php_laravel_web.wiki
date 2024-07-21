@@ -56,6 +56,9 @@ jobs:
       - name: Clear configuration cache
         run: php artisan config:clear
 
+      - name: Generate JWT secret
+        run: php artisan jwt:secret
+
       - name: Run Laravel tests
         run: php artisan test
 
@@ -74,6 +77,7 @@ jobs:
             # exclude the --no-dev flag for dev deployment 
             composer install --no-dev
             php artisan migrate --force
+            php artisan jwt:secret
 ```
 
 # Workflow Steps
@@ -88,6 +92,7 @@ jobs:
 * **Ensure SQLite database file exists:** Creates the SQLite database file if it doesnt already exist
 * **Run Database Migrations:** Run php artisan migrate --force to apply database migrations.
 * **Clear Configuration Cache:** Clear any cached configurations to ensure the application runs with the latest configuration.
+* **Generate JWT secret:** Generates a new JWT secret key and sets it in your `.env` file. (Important if you are including JWT authentication in your Laravel application.)
 
 ## Test Process
 * **Run Laravel tests:** This step runs the Laravel test suite using php artisan test, which will execute all the defined tests in the Laravel application to ensure that the code changes do not break any existing functionality.
