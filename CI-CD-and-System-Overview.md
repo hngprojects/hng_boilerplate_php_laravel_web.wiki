@@ -32,10 +32,10 @@ Continuous Integration and Delivery are ensured by automating the build, test, a
 * Continuous Deployment: Deploys the application to the server automatically after successful builds and tests, ensuring rapid and reliable updates.
 
 # Dependencies
-[PHP](https://www.php.net/)
-[Laravel](https://laravel.com/)
-[PostgreSQL](https://www.postgresql.org/)
-[Redis](https://redis.io/)
+* [PHP](https://www.php.net/)
+* [Laravel](https://laravel.com/)
+* [PostgreSQL](https://www.postgresql.org/)
+* [Redis](https://redis.io/)
 
 # Index
 * [Enviroment Preparation](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Enviroment-Preparation)
@@ -46,6 +46,6 @@ Continuous Integration and Delivery are ensured by automating the build, test, a
 * [Nginx and SSL Configuration](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Nginx-and-SSL-Configurations)
 
 # Additional Resources
-[GitHub Actions](https://docs.github.com/en/actions)
-[NGINX](https://nginx.org/en/docs/http/configuring_https_servers.html)
+* [GitHub Actions](https://docs.github.com/en/actions)
+* [NGINX](https://nginx.org/en/docs/http/configuring_https_servers.html)
 
