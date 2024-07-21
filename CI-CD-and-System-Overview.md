@@ -33,6 +33,9 @@ Continuous Integration and Delivery are ensured by automating the build, test, a
 
 # Dependencies
 [PHP](https://www.php.net/)
+[Laravel](https://laravel.com/)
+[PostgreSQL](https://www.postgresql.org/)
+[Redis](https://redis.io/)
 
 # Index
 * [Enviroment Preparation](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Enviroment-Preparation)
@@ -41,5 +44,8 @@ Continuous Integration and Delivery are ensured by automating the build, test, a
 * [CI/CD Workflow](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki//CI%E2%80%90CD-Workflow)
 * [Message Queue Integration](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Message-Queue-Integration)
 * [Nginx and SSL Configuration](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Nginx-and-SSL-Configurations)
+
 # Additional Resources
 [GitHub Actions](https://docs.github.com/en/actions)
+[NGINX](https://nginx.org/en/docs/http/configuring_https_servers.html)
+
