@@ -3,7 +3,6 @@
 # Project Overview
 The Language Learning AI Game's application structure is made to provide a stable, expandable, and maintainable system. It is made up of the following essential parts: CI/CD pipeline, database, messaging queue, and API backend. Every one of these elements is essential to the application's overall performance and usefulness.
 
-
 ## Application Structure
 
 ### Backend API
@@ -38,10 +37,9 @@ Continuous Integration and Delivery are ensured by automating the build, test, a
 # Index
 * [Enviroment Preparation](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Enviroment-Preparation)
 * [Database Setup](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Database-Set-up)
-* [CI/CD Pipeline Overview](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/CI%E2%80%90CD-Pipeline-Overview)
+* [CI/CD Pipeline](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/CI%E2%80%90CD-Pipelinev)
 * [CI/CD Workflow](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki//CI%E2%80%90CD-Workflow)
 * [Message Queue Integration](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Message-Queue-Integration)
 * [Nginx and SSL Configuration](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Nginx-and-SSL-Configurations)
-Nginx-and-SSL-Configurations
 # Additional Resources
 [GitHub Actions](https://docs.github.com/en/actions)
