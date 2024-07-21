@@ -35,16 +35,13 @@ Continuous Integration and Delivery are ensured by automating the build, test, a
 # Dependencies
 [PHP](https://www.php.net/)
 
-# Contributions
-....
-
 # Index
-* [Enviroment Preparation](https://github.com/Darkk-kami/hng_boilerplate_php_laravel_web/wiki/Enviroment-Preparation)
-* [Database Setup](https://github.com/Darkk-kami/hng_boilerplate_php_laravel_web/wiki/Database-Set-up)
-* [CI/CD Pipeline Overview](https://github.com/Darkk-kami/hng_boilerplate_php_laravel_web/wiki/CI%E2%80%90CD-Pipeline-Overview)
-* [CI/CD Workflow](https://github.com/Darkk-kami/hng_boilerplate_php_laravel_web/wiki/CI%E2%80%90CD-Workflow)
-* [Message Queue Integration](https://github.com/Darkk-kami/hng_boilerplate_php_laravel_web/wiki/Message-Queue-Integration)
-* [Nginx and SSL Configuration](https://github.com/Darkk-kami/hng_boilerplate_php_laravel_web/wiki/Nginx-and-SSL-Configurations)
-
+* [Enviroment Preparation](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Enviroment-Preparation)
+* [Database Setup](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Database-Set-up)
+* [CI/CD Pipeline Overview](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/CI%E2%80%90CD-Pipeline-Overview)
+* [CI/CD Workflow](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki//CI%E2%80%90CD-Workflow)
+* [Message Queue Integration](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Message-Queue-Integration)
+* [Nginx and SSL Configuration](https://github.com/hngprojects/hng_boilerplate_php_laravel_web/wiki/Nginx-and-SSL-Configurations)
+Nginx-and-SSL-Configurations
 # Additional Resources
 [GitHub Actions](https://docs.github.com/en/actions)
