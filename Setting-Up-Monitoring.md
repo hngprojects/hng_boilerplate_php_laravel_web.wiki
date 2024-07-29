@@ -686,8 +686,6 @@ By default, Prometheus retains data for 15 days. You can customize the data rete
 
 - Document your monitoring setup, including configuration files, architecture, and troubleshooting steps
 
-- Secure your Prometheus setup by using proper authentication and authorization and encrypt communication channels with TLS.
-
 - Limit access to the Prometheus web UI and metrics endpoints.
 
 - Set up redundant Prometheus instances to avoid single points of failure. Use load balancers to distribute the load.
