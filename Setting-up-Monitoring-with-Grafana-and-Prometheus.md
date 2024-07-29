@@ -377,11 +377,11 @@ Route::middleware([AllowLocalhostOnly::class])->group(function () {
 });
 ```
 
-## Step 9: Nginx Configuration
+**Step 8: Nginx Configuration**
 
 1. Add the following Nginx server blocks to configure custom local domain names and directories:
 
-### Configuration for `langlearn-api`:
+**Configuration for `langlearn-api**
 
 ```nginx
 server {
@@ -406,7 +406,7 @@ server {
 }
 ```
 
-### Configuration for `langlearn-deployment`:
+**Configuration for `langlearn-deployment**
 
 ```nginx
 server {
@@ -431,7 +431,7 @@ server {
 }
 ```
 
-### Configuration for `langlearn-staging`:
+**Configuration for `langlearn-staging**
 
 ```nginx
 server {
@@ -456,7 +456,7 @@ server {
 }
 ```
 
-**Step 10: Update `/etc/hosts` File**
+**Step 9: Update `/etc/hosts` File**
 
 1. Add the following entries to your `/etc/hosts` file to complete the setup:
 
@@ -466,7 +466,7 @@ server {
 127.0.0.1 langlearn-staging
 ```
 
-## Step 11: Restart Services
+**Step 10: Restart Services**
 
 1. Restart the necessary services to apply the changes:
 
@@ -673,8 +673,6 @@ By default, Prometheus retains data for 15 days. You can customize the data rete
 ---------------------------------------------------------------------------------------------------------------
 
 # Best Practices
-
-- Regular Backups
 
 - Regularly back up Prometheus configuration files and data to avoid data loss.
 
