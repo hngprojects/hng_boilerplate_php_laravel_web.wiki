@@ -656,7 +656,7 @@ By default, Prometheus retains data for 15 days. You can customize the data rete
 
 # Troubleshooting Tips
 
-1. Check Service Status
+**1. Check Service Status**
 
 - Ensure Prometheus and related services are running:
 
@@ -664,7 +664,7 @@ By default, Prometheus retains data for 15 days. You can customize the data rete
 sudo systemctl status prometheus
 sudo systemctl status grafana
 ```
-2. Verify Configuration Files
+**2. Verify Configuration Files**
 
 - Check the Prometheus configuration file (/etc/prometheus/prometheus.yml) for correctness.
 - Inspect logs for errors or warnings
@@ -674,15 +674,15 @@ sudo journalctl -u prometheus
 sudo journalctl -u grafana
 ```
 
-3. Verify Network Connectivity
+**3. Verify Network Connectivity**
 
 - Ensure Prometheus can reach its scrape targets and that the targets are returning valid metrics.
 
-4. Monitor Resource Usage
+**4. Monitor Resource Usage**
 
 - Ensure Prometheus has adequate CPU and memory resources to operate effectively.
 
-5. Check Alertmanager Configuration
+**5. Check Alertmanager Configuration**
 
 Verify that alerts are correctly configured in Alertmanager if they are not firing as expected.
 
@@ -690,38 +690,38 @@ Verify that alerts are correctly configured in Alertmanager if they are not firi
 
 # Best Practices
 
-1. Regular Backups
+**1. Regular Backups**
 
 - Regularly back up Prometheus configuration files and data to prevent data loss.
 
-2. Version Control
+**2. Version Control**
 
 - Store your configuration files in a version control system like Git.
 
-3. Automate Configuration Management
+**3. Automate Configuration Management**
 
 - Use tools like Ansible, Puppet, or Chef to manage your Prometheus setup.
 
-4. Monitor Prometheus
+**4. Monitor Prometheus**
 
 - Set up alerts to monitor the health and performance of Prometheus itself.
 
-5. Keep Software Updated
+**5. Keep Software Updated**
 
 - Regularly update Prometheus and related tools to the latest stable versions.
 
-6. Documentation
+**6. Documentation**
 
 - Document your monitoring setup, including configuration files, architecture, and troubleshooting steps.
 
-7. Security
+**7. Security**
 
 - Limit access to the Prometheus web UI and metrics endpoints.
 
-8. Redundancy
+**8. Redundancy**
 
 - Set up redundant Prometheus instances to avoid single points of failure and use load balancers to distribute the load.
 
-9. Alert Management
+**9. Alert Management**
 
 - Regularly test alerting rules and tune thresholds to avoid alert fatigue.
