@@ -1,6 +1,12 @@
-# Prometheus Setup
+**Grafana and Prometheus** are essential tools for monitoring applications and infrastructure.
 
-## Step 1: Download and Install Prometheus
+- Prometheus collects and stores metrics, providing real-time monitoring and alerting.
+
+- Grafana visualizes these metrics, creating dashboards that help track performance .
+
+## Prometheus Setup
+
+**Step 1: Download and Install Prometheus**
 
 1. Download Prometheus:
 
@@ -34,7 +40,7 @@ sudo mkdir /etc/prometheus
 sudo cp /usr/local/prometheus/prometheus.yml /etc/prometheus/
 ```
 
-## Step 2: Create Prometheus User and Set Permissions
+**Step 2: Create Prometheus User and Set Permissions**
 
 1. Create a Prometheus user:
 
@@ -49,7 +55,7 @@ sudo chown -R prometheus:prometheus /usr/local/prometheus
 sudo chown -R prometheus:prometheus /etc/prometheus
 ```
 
-## Step 3: Configure Prometheus as a Systemd Service
+**Step 3: Configure Prometheus as a Systemd Service**
 
 1. Create the Prometheus service file:
 
@@ -92,7 +98,7 @@ sudo systemctl start prometheus-langlearnbe
 sudo systemctl enable prometheus-langlearnbe
 ```
 
-## Step 4: Install and Configure Node Exporter
+**Step 4: Install and Configure Node Exporter**
 
 1. Download and extract Node Exporter:
 
@@ -103,7 +109,7 @@ cd node_exporter-1.8.2.linux-amd64
 ./node_exporter
 ```
 
-## Step 5: Prometheus Configuration for Monitoring
+**Step 5: Prometheus Configuration for Monitoring**
 
 1. Create Prometheus configuration file:
 
@@ -127,7 +133,7 @@ scrape_configs:
 EOL
 ```
 
-## Step 6: Install and Configure PHP APCu
+**Step 6: Install and Configure PHP APCu**
 
 1. Install APCu extension:
 
@@ -149,7 +155,7 @@ sudo systemctl restart php8.2-fpm
 sudo systemctl restart nginx
 ```
 
-## Step 7: Laravel Integration with Prometheus
+**Step 7: Laravel Integration with Prometheus**
 
 1. Install Prometheus Client for PHP:
 
@@ -361,7 +367,7 @@ class AllowLocalhostOnly
 }
 
 
-## Step 8: Define Metrics Route and Restrict Access to Localhost
+**Step 8: Define Metrics Route and Restrict Access to Localhost**
 
 1. Add the following route to restrict Prometheus metrics access to localhost:
 
@@ -450,7 +456,7 @@ server {
 }
 ```
 
-## Step 10: Update `/etc/hosts` File
+**Step 10: Update `/etc/hosts` File**
 
 1. Add the following entries to your `/etc/hosts` file to complete the setup:
 
