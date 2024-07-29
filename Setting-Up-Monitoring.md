@@ -639,3 +639,52 @@ For prebuilt dashboard
 
 ---------------------------------------------------------------------------------------------------------------------------
 
+# Troubleshooting Tips
+
+- Check Service Status
+
+- Verify that Prometheus and other related services are running
+
+- Verify Configuration Files
+
+- Ensure the Prometheus configuration file (prometheus.yml) is correctly formatted and contains valid scrape configs.
+
+- Inspect Prometheus logs for any error messages or warnings.
+
+- Verify network connectivity between Prometheus and its targets.
+
+- Ensure that the metrics endpoints are accessible and returning data in the correct format.
+
+- Monitor the resource usage of Prometheus to ensure it has enough CPU and memory.
+
+- Check the Alertmanager configuration if alerts are not firing as expected.
+
+---------------------------------------------------------------------------------------------------------------
+
+# Best Practices
+
+- Regular Backups
+
+- Regularly back up Prometheus configuration files and data to avoid data loss.
+
+- Store your configuration files (Prometheus, Alertmanager, Grafana) in a version control system like Git.
+
+- Automate Configuration Management
+
+- Use configuration management tools like Ansible, Puppet, or Chef to manage your Prometheus setup.
+
+- Monitor Prometheus Itself
+
+- Set up alerts to monitor the health and performance of Prometheus itself.
+
+- Keep Prometheus and related tools updated to the latest stable versions to benefit from performance improvements and new features.
+
+- Document your monitoring setup, including configuration files, architecture, and troubleshooting steps
+
+- Secure your Prometheus setup by using proper authentication and authorization and encrypt communication channels with TLS.
+
+- Limit access to the Prometheus web UI and metrics endpoints.
+
+- Set up redundant Prometheus instances to avoid single points of failure. Use load balancers to distribute the load.
+
+- Regularly test alerting rules to ensure they work as expected and avoid alert fatigue by tuning thresholds and conditions.
