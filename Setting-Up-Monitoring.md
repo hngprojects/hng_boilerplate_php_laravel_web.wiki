@@ -474,7 +474,8 @@ sudo systemctl restart prometheus-langlearnbe
 
 1: Install the prerequisite packages
 
-```sudo apt-get install -y apt-transport-https software-properties-common wget
+```
+sudo apt-get install -y apt-transport-https software-properties-common wget
 ```
 
 2. Import GPG Key
