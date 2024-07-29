@@ -470,3 +470,171 @@ sudo systemctl restart prometheus-langlearnbe
 ```
 -------------------------------------------------------------------------------------------------------------------------------
 
+# Install Grafana Setup
+
+1: Install the prerequisite packages
+
+```sudo apt-get install -y apt-transport-https software-properties-common wget
+```
+
+2. Import GPG Key
+
+```
+sudo mkdir -p /etc/apt/keyrings/
+wget -q -O - https://apt.grafana.com/gpg.key | gpg --dearmor | sudo tee /etc/apt/keyrings/grafana.gpg > /dev/null
+```
+
+3. Add a repository for stable releases
+
+```
+echo "deb [signed-by=/etc/apt/keyrings/grafana.gpg] https://apt.grafana.com/ stable main" | sudo tee -a /etc/apt/sources.list.d/grafana.list
+```
+
+4. Add a repository for beta releases
+
+```
+echo "deb [signed-by=/etc/apt/keyrings/grafana.gpg] https://apt.grafana.com/ beta main" | sudo tee -a /etc/apt/sources.list.d/grafana.list
+```
+
+5. Update the list of available packages:
+```
+sudo apt-get update
+```
+
+6. Install Grafana OSS
+
+```
+sudo apt-get install Grafana
+```
+
+7. Verify that the service is running
+
+```
+sudo systemctl status grafana-server
+```
+
+- If not running
+
+```
+sudo systemctl daemon-reload
+sudo systemctl start grafana-server
+sudo systemctl status grafana-server
+```
+
+8. Configure the Grafana server to start at boot
+
+```
+sudo systemctl enable grafana-server.service
+```
+
+9. Login with the default port
+ `http://<ip>:3000`
+
+- default username and password is `admin/admin`
+
+--------------------------------------------------------------------------------------------------------------------------------
+
+# Connect the Grafana-server to Prometheus
+
+1. Select configure a new data source
+
+2. Select Prometheus
+- in the connection tab use
+ `http://localhost:9099`
+ `http://<ip>:9090/`
+
+
+3. Configure the data source
+
+4. To add the Prometheus data source, complete the following steps:
+- Click Connections in the left-side menu.
+- Under Connections, click Add new connection.
+- Enter Prometheus in the search bar.
+- Select Prometheus.
+- Click Add new data source in the upper right.
+
+You will be taken to the Settings tab where you will set up your Prometheus configuration.
+
+5. In the connection tab use
+ `http://localhost:9099`
+
+6. Click on save and test
+
+7. Click on the menu and locate explorer
+
+8. Select Prometheus as the data source
+
+9. Run query against metrics
+
+10. Click on the menu to go down to the dashboard
+
+11. Click on create dashboard
+
+12. Click on add visualization
+
+13. Select Prometheus as data source
+
+14. Select code at the right side of the and paste this query for CPU metrics
+rate(node_cpu_seconds_total{mode="user"}[1m])
+
+For prebuilt dashboard
+
+15. Click on import from dashboard
+
+16. Import dashboard from Grafana
+ `https://grafana.com/grafana/dashboards/1860`
+
+17. Click on load
+
+18. Add datasource of Prometheus
+
+19. Click on import
+
+20. Enter the Grafana url or id and click on load
+
+21. Select Prometheus as data source and click import
+
+22. Click on alerting on the menu dropdown
+
+23. Click on contact point to set for slack notification
+
+24. Set a name
+
+25. Select slack for integration
+
+26. Use either api secrete or
+
+27. Click on save
+
+--------------------------------------------------------------------------------------------------------------------------------
+
+# Configure Alert
+
+1. Navigate to dashboard panel
+
+2. Locate dashboard where panel will be added
+
+3. Click on edit a panel
+
+4. Click on panel that display CPU metrics
+
+5. Click edit pencil icon
+
+6. Locate alert tab
+
+7. Click on create a new alert
+
+8. Define alert conditions
+
+9. Input query
+
+10. Click on save rule and exit
+
+11. Click on add new alert rule
+
+12. Enter the name in the alert rule name
+
+13. Save the rules.
+
+---------------------------------------------------------------------------------------------------------------------------
+
