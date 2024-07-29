@@ -64,12 +64,13 @@ After=network-online.target
 User=prometheus
 Group=prometheus
 Type=simple
-ExecStart=/usr/local/bin/prometheus \\
-    --config.file /etc/prometheus/langlearn-be.yml \\
-    --storage.tsdb.path /var/lib/prometheus/ \\
-    --web.console.templates=/usr/local/prometheus/consoles \\
-    --web.console.libraries=/usr/local/prometheus/console_libraries \\
-    --web.listen-address="0.0.0.0:9099"
+ExecStart=/usr/local/bin/prometheus \
+    --config.file /etc/prometheus/langlearn-be.yml \
+    --storage.tsdb.path /var/lib/prometheus/ \
+    --web.console.templates=/usr/local/prometheus/consoles \
+    --web.console.libraries=/usr/local/prometheus/console_libraries \
+    --web.listen-address="127.0.0.1:9099" \
+    --storage.tsdb.retention.time=15d
 
 [Install]
 WantedBy=multi-user.target
@@ -636,6 +637,10 @@ For prebuilt dashboard
 12. Enter the name in the alert rule name
 
 13. Save the rules.
+
+# Data Retention
+
+By default, Prometheus retains data for 15 days. You can customize the data retention period based on requirements. 
 
 ---------------------------------------------------------------------------------------------------------------------------
 
