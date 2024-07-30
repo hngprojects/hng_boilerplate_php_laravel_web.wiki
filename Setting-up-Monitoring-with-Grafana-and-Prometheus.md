@@ -648,6 +648,365 @@ For prebuilt dashboard
 
 13. Save the rules.
 
+**Alert Rule in a .yml file**
+
+```
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: Server Metrics
+      folder: Server Metrics
+      interval: 1m
+      rules:
+        - uid: bdt7z9wlz5xj4c
+          title: CPU Usage
+          condition: H
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 86400
+                to: 0
+              datasourceUid: edt4gy6d7zkzka
+              model:
+                datasource:
+                    type: prometheus
+                    uid: edt4gy6d7zkzka
+                editorMode: code
+                exemplar: false
+                expr: 100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) by (instance))
+                format: time_series
+                instant: true
+                interval: ""
+                intervalFactor: 1
+                intervalMs: 15000
+                legendFormat: Busy System
+                maxDataPoints: 43200
+                range: false
+                refId: A
+                step: 240
+            - refId: H
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 80
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - H
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: H
+                type: threshold
+          dashboardUid: rYdddlPWk
+          panelId: 77
+          noDataState: OK
+          execErrState: Error
+          for: 1m
+          annotations:
+            __dashboardUid__: rYdddlPWk
+            __panelId__: "77"
+            resolved: "- Description: The current CPU usage dropped below 80%. \n- Value:  {{ humanize (index $values \"A\").Value }}%"
+            summary: "- Description: The current CPU usage exceeded 80%. \n- Value:  {{ humanize (index $values \"A\").Value }}%"
+          labels:
+            type: CPU Utilization Alert
+          isPaused: false
+          notification_settings:
+            receiver: HNG Slack notification
+        - uid: fdt9ih6gmttdsf
+          title: Disk Usage
+          condition: C
+          data:
+            - refId: D
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: edt4gy6d7zkzka
+              model:
+                datasource:
+                    type: prometheus
+                    uid: edt4gy6d7zkzka
+                editorMode: code
+                expr: max(100 - ((node_filesystem_avail_bytes * 100) / node_filesystem_size_bytes)) by (instance)
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: D
+            - refId: C
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 80
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: D
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: rYdddlPWk
+          panelId: 152
+          noDataState: OK
+          execErrState: Error
+          for: 1m
+          annotations:
+            __dashboardUid__: rYdddlPWk
+            __panelId__: "152"
+            resolved: "- Description: The current disk usage has dropped below 80%. \n- Value:  {{ humanize (index $values \"D\").Value }}% In use"
+            summary: "- Description: The current disk usage is now above 80%. \n- Value:  {{ humanize (index $values \"D\").Value }}% In use"
+          labels:
+            type: High Memory Usage
+          isPaused: false
+          notification_settings:
+            receiver: HNG Slack notification
+        - uid: ddt802h77g4xsa
+          title: Memory Usage
+          condition: G
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 86400
+                to: 0
+              datasourceUid: edt4gy6d7zkzka
+              model:
+                datasource:
+                    type: prometheus
+                    uid: edt4gy6d7zkzka
+                editorMode: code
+                expr: (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100
+                format: time_series
+                instant: true
+                interval: ""
+                intervalFactor: 1
+                intervalMs: 15000
+                legendFormat: RAM Total
+                maxDataPoints: 43200
+                range: false
+                refId: A
+                step: 240
+            - refId: B
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: edt4gy6d7zkzka
+              model:
+                datasource:
+                    type: prometheus
+                    uid: edt4gy6d7zkzka
+                editorMode: code
+                expr: node_memory_MemAvailable_bytes / 1024 / 1024 / 1024
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: B
+            - refId: C
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: edt4gy6d7zkzka
+              model:
+                datasource:
+                    type: prometheus
+                    uid: edt4gy6d7zkzka
+                editorMode: code
+                expr: node_memory_MemTotal_bytes / 1024 / 1024 / 1024
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: C
+            - refId: G
+              relativeTimeRange:
+                from: 86400
+                to: 0
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 10
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - G
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: G
+                type: threshold
+          dashboardUid: rYdddlPWk
+          panelId: 78
+          noDataState: OK
+          execErrState: Error
+          for: 1m
+          annotations:
+            __dashboardUid__: rYdddlPWk
+            __panelId__: "78"
+            resolved: |-
+                - Description: The available memory on the system has increased to more than 10% of the total memory.
+                - Value: {{ humanize (index $values "A").Value }}% ({{ humanize (index $values "B").Value }} GB remaining out of {{ humanize (index $values "C").Value }} GB total)
+            summary: |-
+                - Description: The available memory on the system has dropped below 10% of the total memory.
+                - Value: {{ humanize (index $values "A").Value }}% ({{ humanize (index $values "B").Value }} GB remaining out of {{ humanize (index $values "C").Value }} GB total)
+          labels:
+            type: Available RAM alert
+          isPaused: false
+          notification_settings:
+            receiver: HNG Slack notification
+    - orgId: 1
+      name: Application
+      folder: Application Error
+      interval: 1m
+      rules:
+        - uid: ddt8rvismshz4b
+          title: Application Error
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: edt4gy6d7zkzka
+              model:
+                datasource:
+                    type: prometheus
+                    uid: edt4gy6d7zkzka
+                disableTextWrap: false
+                editorMode: code
+                exemplar: false
+                expr: rate(app_errors_total{}[5m])
+                fullMetaSearch: false
+                includeNullMetadata: true
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: true
+                refId: A
+                useBackend: false
+            - refId: B
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: sum
+                refId: B
+                type: reduce
+            - refId: C
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0.0167
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: rYdddlPWk
+          panelId: 325
+          noDataState: OK
+          execErrState: Error
+          for: 1m
+          annotations:
+            __dashboardUid__: rYdddlPWk
+            __panelId__: "325"
+            resolved: "- Description: No error has been detected here in the past 5 minutes.\n- Details: \n{{ range $k, $v := $values -}}\n{{ $k }}: {{ $v.Labels }}\n{{ end }}"
+            summary: "- Description: The error rate for this application has surpassed the threshold of 10 errors within a 5-minute period for this specific error.\n- Details: \n{{ range $k, $v := $values -}}\n{{ $k }}: {{ $v.Labels }}\n{{ end }}"
+          labels:
+            type: Application Error
+          isPaused: false
+          notification_settings:
+            receiver: HNG Slack notification
+```
+
+----------------------------------------------------------------------------------------------------------------------------------
+
 # Data Retention
 
 By default, Prometheus retains data for 15 days. You can customize the data retention period based on requirements. 
