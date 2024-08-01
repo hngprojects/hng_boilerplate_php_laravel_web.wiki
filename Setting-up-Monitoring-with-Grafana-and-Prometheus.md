@@ -996,13 +996,104 @@ groups:
           annotations:
             __dashboardUid__: rYdddlPWk
             __panelId__: "325"
-            resolved: "- Description: No error has been detected here in the past 5 minutes.\n- Details: \n{{ range $k, $v := $values -}}\n{{ $k }}: {{ $v.Labels }}\n{{ end }}"
-            summary: "- Description: The error rate for this application has surpassed the threshold of 10 errors within a 5-minute period for this specific error.\n- Details: \n{{ range $k, $v := $values -}}\n{{ $k }}: {{ $v.Labels }}\n{{ end }}"
+            resolved: "- Description: No error has been detected here in the past 5 minutes.\n- Details: \n{{ $ran := false }}\n{{ range $k, $v := $values -}}\n  {{ if not $ran -}}\n     {{ $v.Labels }}\n    {{ $ran = true }}\n  {{ end -}}\n{{ end -}}"
+            summary: "- Description: The error rate for this application has surpassed the threshold of 10 errors within a 5-minute period for this specific error.\n- Details: \n{{ $ran := false }}\n{{ range $k, $v := $values -}}\n  {{ if not $ran -}}\n     {{ $v.Labels }}\n    {{ $ran = true }}\n  {{ end -}}\n{{ end -}}"
           labels:
             type: Application Error
           isPaused: false
           notification_settings:
             receiver: HNG Slack notification
+    - orgId: 1
+      name: No Data
+      folder: Application Error
+      interval: 5m
+      rules:
+        - uid: edtd3j7f6iry8a
+          title: Application Down
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: edt4gy6d7zkzka
+              model:
+                datasource:
+                    type: prometheus
+                    uid: edt4gy6d7zkzka
+                editorMode: code
+                exemplar: false
+                expr: up
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: threshold
+          dashboardUid: rYdddlPWk
+          panelId: 325
+          noDataState: OK
+          execErrState: Alerting
+          for: 5m
+          annotations:
+            __dashboardUid__: rYdddlPWk
+            __panelId__: "325"
+            resolved: |-
+                - Description:  The below address is back up
+                - Details:
+                {{ $ran := false }}
+                {{ range $k, $v := $values -}}
+                  {{ if not $ran -}}
+                    {{ $k }}: {{ $v.Labels }}
+                    {{ $ran = true }}
+                  {{ end -}}
+                {{ end -}}
+            summary: |-
+                - Description:  The below address is down
+                - Details:
+                {{ $ran := false }}
+                {{ range $k, $v := $values -}}
+                  {{ if not $ran -}}
+                    {{ $k }}: {{ $v.Labels }}
+                    {{ $ran = true }}
+                  {{ end -}}
+                {{ end -}}
+          labels:
+            type: Application is Down
+          isPaused: false
+          notification_settings:
+            receiver: HNG Slack notification
+
 ```
 
 ----------------------------------------------------------------------------------------------------------------------------------
