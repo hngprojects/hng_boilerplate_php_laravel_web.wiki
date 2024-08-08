@@ -1,2 +1,2 @@
-## ### HNG Boilerplate PHP Application CI/CD Project
+## HNG Boilerplate PHP Application CI/CD Project
 This documentation provides a comprehensive guide to setting up advanced CI/CD pipelines using GitHub Actions, integrating relevant messaging queues, and effectively managing the deployment of the PHP boilerplate project.
