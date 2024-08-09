@@ -89,23 +89,18 @@ This will start the HTTP server and begin collecting and exposing metrics to Pro
 Below is an example layout for a Grafana dashboard monitoring DORA metrics:
 
 - **Panel 1: Deployment Frequency**: Bar chart showing the number of deployments per branch over time.
-![Deployment Frequency](path-to-screenshot)
+![Deployment Frequency](https://drive.google.com/file/d/1o4eb1-a-nYhQwgpopFP6dpmAlCEgklKI/view?usp=drive_link)
 
 - **Panel 2: Lead Time for Changes**: Line graph displaying the average lead time across different branches.
-![Lead Time for Changes](path-to-screenshot)
+![Lead Time for changes](https://drive.google.com/file/d/1ZcknG8mkqBbyNMJfGpWvQkJ7qpKY1xog/view?usp=drive_link)
 
 - **Panel 3: MTTR**: Gauge or bar chart showing MTTR values to quickly identify recovery performance.
-![MTTR](path-to-screenshot)
+![Mean Time to Recovery (MTTR)](https://drive.google.com/file/d/11koAXjDrDWut5mCyY2DzjALOWv0dGxyI/view?usp=drive_link)
 
 - **Panel 4: Change Failure Rate**: Pie chart or bar graph showing the percentage of failed deployments.
-![Change Failure Rate](path-to-screenshot)
+![Change Failure Rate](https://drive.google.com/file/d/1Givl2UYn3mqjNnjHf5T3g6b3hoGGe28X/view?usp=drive_link)
 
 This screenshot shows the DORA metrics as they appear on the Grafana dashboard after being scraped from the exporter.
-
-**2. GitHub Workflow Runs:**
-![GitHub Workflow](path-to-screenshot)
-
-This screenshot highlights the workflow runs in your GitHub repository that the exporter monitors to calculate deployment-related metrics.
 
 #### Conclusion
 
