@@ -1,5 +1,5 @@
 # Overview
-This section covers steps taken in congiguring DORA metrics for this repository.
+This section covers steps taken in configuring DORA metrics for this repository.
 
 #### Introduction to DORA Metrics
 
@@ -88,20 +88,23 @@ This will start the HTTP server and begin collecting and exposing metrics to Pro
 
 Below is an example layout for a Grafana dashboard monitoring DORA metrics:
 
+
 - **Panel 1: Deployment Frequency**: Bar chart showing the number of deployments per branch over time.
 ![Deployment Frequency](https://drive.google.com/uc?export=view&id=1o4eb1-a-nYhQwgpopFP6dpmAlCEgklKI)
+
 
 - **Panel 2: Lead Time for Changes**: Bar chart displaying the average lead time across different branches.
 ![Lead Time for changes](https://drive.google.com/uc?export=view&id=1ZcknG8mkqBbyNMJfGpWvQkJ7qpKY1xog)
 
-- **Panel 3: MTTR**: Bar chart showing MTTR values to quickly identify recovery performance.
+
+- **Panel 3: Mean Time to Recovery (MTTR)**: Bar chart showing MTTR values to quickly identify recovery performance.
 ![Mean Time to Recovery (MTTR)](https://drive.google.com/uc?export=view&id=11koAXjDrDWut5mCyY2DzjALOWv0dGxyI)
 
 
 - **Panel 4: Change Failure Rate**: Bar chart showing the percentage of failed deployments.
 ![Change Failure Rate](https://drive.google.com/uc?export=view&id=1Givl2UYn3mqjNnjHf5T3g6b3hoGGe28X)
 
-This screenshot shows the DORA metrics as they appear on the Grafana dashboard after being scraped from the exporter.
+These screenshots show the DORA metrics as they appear on the Grafana dashboard after being scraped from the exporter.
 
 #### Conclusion
 
