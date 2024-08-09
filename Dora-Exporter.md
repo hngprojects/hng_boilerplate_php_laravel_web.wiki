@@ -12,7 +12,8 @@ DORA (DevOps Research and Assessment) metrics are essential indicators used to m
 
 #### Configuring the DORA Metrics Exporter
 
-This DORA metrics exporter is a Python-based script that collects these metrics from this GitHub repository and exposes them to Prometheus for monitoring. Below is a brief overview of how the exporter was configured and integrated into your environment.
+This DORA metrics exporter is a Python-based script that collects these metrics from this GitHub repository and exposes them to Prometheus for monitoring. 
+You can view the full [python exporter script](https://github.com/Olat-nji/dora-exporter/blob/main/main.py). Below is a brief overview of how the exporter was configured and integrated into your environment.
 
 ##### 1. **Environment Setup**
 
@@ -110,6 +111,6 @@ These screenshots show the DORA metrics as they appear on the Grafana dashboard 
 
 By integrating the DORA metrics exporter with Prometheus and visualizing these stats on grafana, you gain valuable insights into your software delivery performance. This setup allows you to continuously monitor and improve your DevOps processes, ultimately leading to more reliable and efficient software delivery.
 
-You can view the full python exporter script [here](https://github.com/Olat-nji/dora-exporter/blob/main/main.py).
+For more detailed instructions and troubleshooting, refer to the [official documentation](https://github.com/Olat-nji/dora-exporter).
 
 
