@@ -6,7 +6,7 @@ This section covers steps taken in configuring DORA metrics for this repository.
 DORA (DevOps Research and Assessment) metrics are essential indicators used to measure software delivery performance. These metrics provide valuable insights into the efficiency, reliability, and speed of your DevOps processes. The four key DORA metrics are:
 
 1. **Deployment Frequency**: Measures how often your team successfully deploys code to server from a branch.
-2. **Lead Time for Changes**: The time it takes for a commit to reach the server, indicating development speed.
+2. **Lead Time for Changes**: The time it takes for a commit to reach the server, indicating deploypment speed.
 3. **Change Failure Rate**: The percentage of deployments that result in failures in the server.
 4. **Mean Time to Recovery (MTTR)**: The average time it takes to recover from a failed deployment.
 
