@@ -5,14 +5,14 @@ This section covers steps taken in congiguring DORA metrics for this repository.
 
 DORA (DevOps Research and Assessment) metrics are essential indicators used to measure software delivery performance. These metrics provide valuable insights into the efficiency, reliability, and speed of your DevOps processes. The four key DORA metrics are:
 
-1. **Deployment Frequency**: Measures how often your team successfully deploys code to production.
-2. **Lead Time for Changes**: The time it takes for a commit to reach production, indicating development speed.
-3. **Change Failure Rate**: The percentage of deployments that result in failures in production.
+1. **Deployment Frequency**: Measures how often your team successfully deploys code to server from a branch.
+2. **Lead Time for Changes**: The time it takes for a commit to reach the server, indicating development speed.
+3. **Change Failure Rate**: The percentage of deployments that result in failures in the server.
 4. **Mean Time to Recovery (MTTR)**: The average time it takes to recover from a failed deployment.
 
 #### Configuring the DORA Metrics Exporter
 
-The DORA metrics exporter is a Python-based script that collects these metrics from your GitHub repository and exposes them to Prometheus for monitoring. Below is a brief overview of how the exporter was configured and integrated into your environment.
+This DORA metrics exporter is a Python-based script that collects these metrics from this GitHub repository and exposes them to Prometheus for monitoring. Below is a brief overview of how the exporter was configured and integrated into your environment.
 
 ##### 1. **Environment Setup**
 
@@ -35,6 +35,7 @@ GITHUB_TOKEN=your-github-token
 The exporter defines several Prometheus `Gauge` metrics to capture and expose the DORA metrics:
 
 - **Deployment Frequency**: `github_deployments_total`
+- **Change Failure Rate**: `github_change_failure_rate`
 - **Lead Time for Changes**: `github_deployments_lead_time`
 - **MTTR**: `github_deployments_mttr`
 
@@ -44,6 +45,7 @@ Each metric is labeled with the branch (`dev`, `staging`, `prod`) and the reposi
 DEPLOYMENT_GAUGE = Gauge('github_deployments_total', 'Total number of GitHub deployments', ['branch', 'repo', 'status'])
 LEAD_TIME_GAUGE = Gauge('github_deployments_lead_time', 'Lead time for changes in seconds', ['branch', 'repo'])
 MTTR_GAUGE = Gauge('github_deployments_mttr', 'Mean Time to Recovery (MTTR) in seconds', ['branch', 'repo'])
+CHANGE_FAILURE_RATE =  Gauge('github_change_failure_rate','Percentage of failed GitHub deployments relative to the total number of deployments',['branch','repo'])
 ```
 
 ##### 3. **Data Fetching and Calculation**
