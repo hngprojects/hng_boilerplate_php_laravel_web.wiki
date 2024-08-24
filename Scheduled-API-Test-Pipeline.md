@@ -1,4 +1,4 @@
-This guide provides detailed instructions on how to set up a GitHub Actions pipeline that runs scheduled API tests every 15 minutes using Newman to execute Postman collections. The pipeline also parses the test results and sends them to a hosted application.
+This docs provides detailed instructions on how to set up a GitHub Actions pipeline that runs scheduled API tests every 15 minutes using Newman to execute Postman collections. The pipeline also parses the test results and sends them to a hosted application.
 
 ## Workflow Overview
 The workflow is configured to:
