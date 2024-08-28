@@ -39,18 +39,6 @@ RUN composer install --no-interaction --prefer-dist --optimize-autoloader
 
 RUN cp .env.example .env
 
-ENV APP_ENV=production
-ENV APP_DEBUG=false
-ENV DB_CONNECTION=pgsql
-ENV DB_HOST=db
-ENV DB_PORT=5432
-ENV DB_DATABASE=app
-ENV DB_USERNAME=app
-ENV DB_PASSWORD=changethis123
-ENV QUEUE_CONNECTION=redis
-ENV REDIS_HOST=redis
-ENV REDIS_PORT=6379
-
 RUN echo "apc.enable_cli=1" >> /usr/local/etc/php/conf.d/docker-php-ext-apcu.ini
 
 CMD ["sh", "-c", "nohup php artisan serve --host=0.0.0.0 "]
